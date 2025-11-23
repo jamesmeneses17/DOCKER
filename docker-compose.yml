@@ -20,8 +20,8 @@ services:
       dockerfile: Dockerfile
     container_name: neo4j_server
     ports:
-      - "7474:7474"   # (Neo4j Browser)
-      - "7688:7687"   # (Conexión Cliente)
+      - "7474:7474" # (Neo4j Browser)
+      - "7688:7687" # (Conexión Cliente)
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
@@ -38,22 +38,34 @@ services:
     volumes:
       - cassandra_data:/var/lib/cassandra
     healthcheck:
-      test: ["CMD-SHELL", "[ $$(nodetool status | grep UN | wc -l) -gt 0 ]"]
+      test: [ "CMD-SHELL", "[ $$(nodetool status | grep UN | wc -l) -gt 0 ]" ]
       interval: 30s
       timeout: 10s
       retries: 5
     networks:
       - backend
-  
+
+  redis:
+    build:
+      context: ./redis
+      dockerfile: Dockerfile
+    container_name: redis_db
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - backend
 
 networks:
   backend:
+
 
 volumes:
   mongo_data:
   neo4j_data:
   neo4j_logs:
-  cassandra_data: 
-  
+  cassandra_data:
+  redis_data:
 
 
